@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Isang makasaysayang pahayagang gumagalaw tungkol sa Customs of the Tagalogs ni Juan de Plasencia.">
+  <title>The Historical Gazette | Hatol</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interactive.css">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <style>
+/* ===== Hatol page ===== */
+.gz-page { padding: 0 !important; }
+.gz-slide-in { height: 100%; padding: 0 !important; zoom: 1 !important; }
+.gz-slide { overflow: hidden !important; }
+.ht-page { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: clamp(10px, 2vh, 24px) clamp(22px, 5.5vw, 76px) 56px; color: #2a1b10; font-family: "IM Fell English", Georgia, serif; text-shadow: 0 0 1px rgba(40,22,6,.35); }
+.ht-title { margin: 0; text-align: center; font: 400 clamp(22px, 3.1vw, 42px)/1.15 "IM Fell English SC", "IM Fell English", serif; letter-spacing: .1em; text-shadow: 1px 2px 2px rgba(50,28,8,.45); }
+.ht-sub { margin: .5em 0 0; text-align: center; font: 400 clamp(14px, 1.7vw, 23px)/1.3 "IM Fell English SC", serif; letter-spacing: .14em; position: relative; padding-bottom: 12px; }
+.ht-sub::after { content: ""; display: block; width: min(240px, 40%); height: 7px; margin: 10px auto 0; background: #8b6f55; }
+.ht-body { max-width: 940px; margin: clamp(8px, 2vh, 22px) auto 0; font-size: clamp(13px, min(1.45vw, 2.5vh), 20px); line-height: 1.6; letter-spacing: .02em; text-align: justify; }
+.ht-body p { margin: 0 0 1em; }
+
+/* talahanayan */
+.ht-table { width: 100%; max-width: 940px; margin: clamp(10px, 2.4vh, 24px) auto 0; border-collapse: collapse; font-size: clamp(12px, 1.25vw, 17px); letter-spacing: .04em; }
+.ht-table th { background: #4a331d; color: #f1dfbd; font: 400 clamp(11px, 1.1vw, 15px)/1.3 "IM Fell English SC", serif; letter-spacing: .12em; text-transform: uppercase; text-align: left; padding: 8px 14px; border: 1px solid #2f1f10; }
+.ht-table td { padding: 6px 14px; border: 1px solid rgba(74,51,29,.45); }
+.ht-table tbody tr:nth-child(odd) { background: rgba(139,111,85,.16); }
+.ht-table tbody tr:hover { background: rgba(74,51,29,.2); }
+.ht-table td:first-child { font-weight: 700; }
+
+/* mga card */
+.ht-cards { width: 100%; max-width: 1040px; margin: clamp(8px, 2vh, 20px) auto 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.ht-card { grid-column: span 2; padding: 14px 16px; border: 1px solid #98784f; border-top: 3px solid #4a331d; background: rgba(255,246,218,.34); }
+.ht-card:nth-child(4) { grid-column: 2 / span 2; }
+.ht-card:nth-child(5) { grid-column: 4 / span 2; }
+.ht-card b { display: block; font: 400 clamp(14px, 1.45vw, 20px)/1.25 "IM Fell English SC", "IM Fell English", serif; letter-spacing: .06em; margin-bottom: 6px; }
+.ht-card b small { display: block; font: italic 400 .8em "IM Fell English", serif; letter-spacing: .02em; opacity: .85; }
+.ht-card p { margin: 0; font-size: clamp(12px, 1.2vw, 16px); line-height: 1.5; }
+
+/* kronolohiya */
+.ht-steps { --h: clamp(15px, 1.6vw, 22px); width: 100%; max-width: 860px; margin: clamp(8px, 2vh, 22px) auto 0; box-sizing: border-box; padding-left: 34px; position: relative; list-style: none; }
+.ht-steps li { position: relative; padding-bottom: clamp(8px, 1.8vh, 16px); }
+.ht-steps li:last-child { padding-bottom: 0; }
+/* diamond: centered on the heading's first line and on the vertical line (x = -21px from li) */
+.ht-steps li::before { content: ""; position: absolute; left: -21px; top: calc(var(--h) * .625); width: 14px; height: 14px; box-sizing: border-box; background: #4a331d; border: 1px solid #1d130a; transform: translate(-50%, -50%) rotate(45deg); z-index: 1; }
+/* line: runs from this diamond's center to the next one's */
+.ht-steps li::after { content: ""; position: absolute; left: -23px; top: calc(var(--h) * .625); width: 4px; height: 100%; background: #8b6f55; }
+.ht-steps li:last-child::after { display: none; }
+.ht-steps h3 { margin: 0; font: 400 var(--h)/1.25 "IM Fell English SC", "IM Fell English", serif; letter-spacing: .08em; }
+.ht-steps p { margin: 2px 0 0; font-size: clamp(12px, min(1.3vw, 2.2vh), 18px); line-height: 1.5; }
+
+/* tanong */
+.ht-quote { max-width: 900px; margin: .4em auto 1.2em; padding: 14px 22px; border-left: 5px solid #4a331d; background: rgba(74,51,29,.1); font-style: italic; font-size: clamp(15px, 1.6vw, 22px); line-height: 1.5; text-align: left; }
+
+@media (max-width: 760px) {
+  .ht-cards { grid-template-columns: 1fr; }
+  .ht-card, .ht-card:nth-child(4), .ht-card:nth-child(5) { grid-column: auto; }
+  .ht-body { text-align: left; }
+  .ht-table th, .ht-table td { padding: 5px 8px; }
+}
+  </style>
+  <link rel="preload" href="homemusic.mp3" as="audio" type="audio/mpeg">
+<link rel="preload" href="contentmusic.mp3" as="audio" type="audio/mpeg">
+</head>
+<body>
+ <audio id="contentMusic" loop preload="auto">
+    <source src="contentmusic.mp3" type="audio/mpeg">
+</audio>
+<script src="music.js"></script>
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <div class="dust-layer" aria-hidden="true"></div>
+  <header class="masthead" id="top">
+    <div class="topline"><span>ISANG PAMBANSANG PATALASTAS NG KASAYSAYAN</span><span>EDISYONG PANGKASAYSAYAN • BLG. 1589</span></div>
+    <div class="masthead-rule"></div>
+    <p class="overline">MGA TALA MULA SA NAKARAAN</p>
+    <h1>Cry Of Rebellion</h1>
+    <p class="tagline">Mga Kuwento, Kaugalian, at Pamana ng mga Sinaunang Tagalog</p>
+    <div class="edition-row"><span>ESPESYAL NA EDISYON</span><span>21 OKTUBRE 1589 • NAGCARLAN</span><span>HALAGA: ISANG PAGSUSURI</span></div>
+    <div class="masthead-rule thick"></div>
+    <nav class="gz-topnav" id="gzTopnav" aria-label="Mga pahina">
+      <a href="HOME.html">Panimulang Pahina</a>
+      <a href="kronolohiya.html">Kronolohiya</a>
+      <a href="salaysay.html">Mga Salaysay</a>
+      <a href="lokasyon.html">Lokasyon</a>
+      <a href="hatol.html" class="active">Hatol</a>
+      <a href="sanggunian.html">Mga Sanggunian</a>
+      <span class="gz-topnav-line" id="gzTopnavLine"></span>
+    </nav>
+  </header>
+<main class="newspaper" id="front">
+    <section class="ht-page" aria-label="Pagsusuring Pangkasaysayan">
+      <h2 class="ht-title">Pagsusuring Pangkasaysayan at Kabuuang mga Natuklasan</h2>
+      <h3 class="ht-sub">Ano ang Ipinapakita ng mga Makasaysayang Salaysay?</h3>
+      <div class="ht-body">
+        <p>Ipinapakita ng iba't ibang testimonya at makasaysayang pag-aaral na ang Sigaw ng Paghihimagsik (Cry of Rebellion) ay iniugnay sa ilang pagtitipon ng mga Katipunero sa pagitan ng Agosto 22 at 26, 1896.</p>
+        <p>Bagama't iisa ang pangyayaring tinutukoy ng mga salaysay, magkakaiba ang mga ito pagdating sa eksaktong petsa at lokasyon. May ilang saksi na naglahad ng mga pagtitipon sa Balintawak at Kangkong, samantalang iniuugnay naman ng iba ang mismong Sigaw sa Pugad Lawin at iba pang kalapit na lugar.</p>
+        <p>Ipinapakita ng mga pagkakaibang ito ang iba't ibang pananaw kung paano naalala at binigyang-kahulugan ang simula ng Himagsikang Pilipino.</p>
+      </div>
+    </section>
+
+    <section class="ht-page" aria-label="Paghahambing ng Iba't Ibang Pananaw">
+      <h2 class="ht-title">Paghahambing ng Iba't Ibang Pananaw</h2>
+      <table class="ht-table">
+        <thead><tr><th>Saksi / Historyador</th><th>Ayon sa Petsa</th><th>Ayon sa Lokasyon</th></tr></thead>
+        <tbody><tr><td>Pio Valenzuela</td><td>Agosto 23, 1896</td><td>Pugad Lawin</td></tr><tr><td>Guillermo Masangkay</td><td>Agosto 26, 1896</td><td>Balintawak</td></tr><tr><td>Santiago Alvarez</td><td>Agosto 24, 1896</td><td>Bahay Toro</td></tr><tr><td>Gregoria de Jesus</td><td>Agosto 25, 1896</td><td>Malapit sa Caloocan</td></tr><tr><td>Teodoro Agoncillo</td><td>Agosto 23, 1896</td><td>Pugad Lawin</td></tr><tr><td>Nicolas Zafra</td><td>Agosto 26, 1896</td><td>Balintawak</td></tr><tr><td>Soledad Borromeo-Buehler</td><td>Agosto 26, 1896</td><td>Balintawak</td></tr><tr><td>Ambeth Ocampo</td><td>Huling bahagi ng Agosto 1896</td><td>Caloocan</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="ht-page" aria-label="Bakit Nagkakaiba-iba ang mga Salaysay?">
+      <h2 class="ht-title">Bakit Nagkakaiba-iba ang mga Salaysay?</h2>
+      <div class="ht-cards"><div class="ht-card"><b>Magkakaibang Alaala<small>(Different Memories)</small></b><p>May ilang saksi na nagtala ng kanilang mga karanasan ilang taon matapos maganap ang pangyayari.</p></div><div class="ht-card"><b>Magkakaibang Pananaw<small>(Different Perspectives)</small></b><p>Maaaring magkakaibang pagtitipon at gawain ang nasaksihan ng mga kalahok.</p></div><div class="ht-card"><b>Interpretasyong Pangkasaysayan<small>(Historical Interpretations)</small></b><p>Sinuri ng mga historyador ang iba't ibang testimonya at dokumento, na nagbunga ng magkakaibang konklusyon.</p></div><div class="ht-card"><b>Pagkakaiba ng mga Lugar<small>(Geographical Differences)</small></b><p>Ang ilang lugar na iniuugnay sa pangyayari ay matatagpuan sa mas malawak na sakop ng makasaysayang lugar ng Balintawak–Caloocan.</p></div><div class="ht-card"><b>Pagkakaiba ng mga Makasaysayang Tala<small>(Different Historical Records)</small></b><p>May mga salaysay na inilathala sa magkakaibang panahon at sa ilalim ng magkakaibang kalagayan.</p></div></div>
+    </section>
+
+    <section class="ht-page" aria-label="Pag-unawa sa Makasaysayang Kronolohiya">
+      <h2 class="ht-title">Pag-unawa sa Makasaysayang Kronolohiya</h2>
+      <h3 class="ht-sub">Agosto 22–26, 1896</h3>
+      <ol class="ht-steps"><li><h3>Agosto 22 – Kangkong / Balintawak</h3><p>Inilalarawan sa ilang salaysay ang pagtitipon ng mga Katipunero sa tahanan ni Apolonio Samson.</p></li><li><h3>Agosto 23 – Pugad Lawin</h3><p>Iniuugnay ang petsang ito sa mga salaysay nina Pio Valenzuela at Teodoro Agoncillo, kabilang ang pagpunit ng mga sedula.</p></li><li><h3>Agosto 24 – Bahay Toro</h3><p>Iniuugnay sa salaysay ni Santiago Alvarez ang petsang ito sa isang pagtitipon at mga talakayan ng mga Katipunero.</p></li><li><h3>Agosto 25 – Malapit sa Caloocan</h3><p>Tinutukoy sa salaysay ni Gregoria de Jesus ang mga pangyayari sa petsang ito malapit sa Caloocan.</p></li><li><h3>Agosto 26 – Balintawak</h3><p>Iniuugnay nina Guillermo Masangkay, Nicolas Zafra, at Soledad Borromeo-Buehler ang kanilang mga salaysay sa interpretasyong ito.</p></li></ol>
+    </section>
+
+    <section class="ht-page" aria-label="Kabuuang mga Natuklasan">
+      <h2 class="ht-title">Kabuuang mga Natuklasan</h2>
+      <div class="ht-body">
+        <p>Ipinapakita ng mga nakalap na salaysay na hindi maaaring maunawaan ang Sigaw ng Paghihimagsik sa pamamagitan lamang ng iisang testimonya. Kailangang suriin ang iba't ibang salaysay ng mga saksi at historyador kasama ang kanilang makasaysayang konteksto, mga sumusuportang dokumento, at mga posibleng limitasyon ng kanilang mga pahayag.</p>
+        <div class="ht-quote">Ang pagkakaiba-iba ng mga petsa at lokasyon ay nagbubukas din ng isang mahalagang katanungan: Ang mga salaysay bang ito ay tumutukoy sa magkakahiwalay na pagtitipon na nagbigay-daan sa himagsikan, o magkakaibang bersiyon lamang ng iisang mahalagang pangyayari?</div>
+        <p>Sa halip na agad pumili ng isang interpretasyon bilang tama, maaaring suriin ng mga bisita ang mga umiiral na testimonya at makasaysayang ebidensya upang makabuo ng sarili nilang pag-unawa sa kontrobersiyang ito.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="interactive.js"></script>
+</body>
+</html>

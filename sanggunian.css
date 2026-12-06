@@ -1,0 +1,206 @@
+
+/* ==========================================
+   SANGGUNIAN
+   Based on HATOL page layout
+========================================== */
+
+/* Preserve existing newspaper slide structure */
+
+.gz-page {
+  padding: 0 !important;
+}
+
+.gz-slide-in {
+  height: 100%;
+  padding: 0 !important;
+  zoom: 1 !important;
+}
+
+.gz-slide {
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #a88e6c transparent;
+}
+
+.gz-slide::-webkit-scrollbar {
+  display: block;
+  width: 6px;
+}
+
+.gz-slide::-webkit-scrollbar-thumb {
+  background: #a88e6c;
+  border-radius: 3px;
+}
+
+
+/* ==========================================
+   PAGE DESIGN
+========================================== */
+
+.sg-page {
+  min-height: 100%;
+  box-sizing: border-box;
+
+  padding:
+    clamp(14px, 3.4vh, 34px)
+    clamp(22px, 5.5vw, 76px)
+    58px;
+
+  color: #2a1b10;
+
+  font-family: "IM Fell English", Georgia, serif;
+
+  text-shadow: 0 0 1px rgba(40, 22, 6, .25);
+}
+
+
+/* ==========================================
+   PAGE TITLE
+========================================== */
+
+.sg-title {
+  margin: 0 0 clamp(18px, 3vh, 30px);
+
+  padding-bottom: 12px;
+
+  text-align: center;
+
+  font:
+    400 clamp(24px, 3.1vw, 42px)/1.2
+    "IM Fell English SC",
+    "IM Fell English",
+    serif;
+
+  letter-spacing: .32em;
+  text-indent: .32em;
+
+  color: #302014;
+
+  text-shadow: 1px 2px 2px rgba(50, 28, 8, .35);
+
+  border-bottom: 1px solid rgba(74, 51, 29, .7);
+}
+
+
+/* ==========================================
+   TWO COLUMN REFERENCES
+========================================== */
+
+.sg-cols {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: clamp(20px, 3vw, 38px);
+
+  align-items: start;
+
+  max-width: 1100px;
+
+  margin: 0 auto;
+}
+
+.sg-list {
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  min-width: 0;
+}
+
+
+/* ==========================================
+   REFERENCE TEXT
+========================================== */
+
+.sg-ref {
+  margin: 0 0 clamp(12px, 1.8vh, 20px);
+
+  font-size: clamp(12px, 1.15vw, 16px);
+
+  line-height: 1.55;
+
+  letter-spacing: .045em;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+  word-break: normal;
+}
+
+.sg-ref em {
+  font-style: italic;
+}
+
+
+/* ==========================================
+   REFERENCE LINKS
+========================================== */
+
+.sg-ref a {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #3a2819;
+
+  text-decoration: underline;
+
+  text-decoration-thickness: 1px;
+
+  text-underline-offset: 3px;
+
+  overflow-wrap: anywhere;
+
+  transition:
+    color .25s ease,
+    opacity .25s ease;
+}
+
+.sg-ref a:hover,
+.sg-ref a:focus-visible {
+  color: #854700;
+  opacity: .8;
+  outline: none;
+}
+
+.sg-ref a:visited {
+  color: #65472a;
+}
+
+
+/* ==========================================
+   PAGE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 760px) {
+
+  .sg-page {
+    padding: 20px 20px 58px;
+  }
+
+  .sg-title {
+    font-size: clamp(23px, 6vw, 32px);
+
+    letter-spacing: .18em;
+    text-indent: .18em;
+  }
+
+  .sg-cols {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .sg-ref {
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    letter-spacing: .025em;
+
+    margin-bottom: 16px;
+  }
+
+}

@@ -1,0 +1,418 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:wght@400;700&family=UnifrakturCook:wght@700&display=swap');
+
+:root {
+  --paper: #f0e3c5;
+  --paper-light: #f8efd9;
+  --paper-deep: #e3cfaa;
+  --ink: #26180f;
+  --muted: #72583d;
+  --line: rgba(62, 40, 22, .62);
+  --red: #853d2b;
+  --gold: #b18a50;
+  --shadow: rgba(13, 8, 4, .48);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+body {
+  margin: 0;
+  padding: 30px 22px 70px;
+  color: var(--ink);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  line-height: 1.78;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(151, 108, 58, .26), transparent 42%),
+    radial-gradient(ellipse at 15% 80%, rgba(99, 57, 29, .18), transparent 36%),
+    #21170f;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent 0 4px, rgba(0,0,0,.025) 5px),
+              radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,.42) 100%);
+}
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 4px;
+  z-index: 100;
+  background: rgba(232, 212, 167, .15);
+}
+.reading-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #c69a5c;
+  box-shadow: 0 0 12px rgba(198,154,92,.65);
+}
+.dust-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  z-index: 5;
+  background-image: radial-gradient(#fff4d2 1px, transparent 1.5px), radial-gradient(#2b170b 1px, transparent 1.5px);
+  background-size: 83px 91px, 127px 117px;
+  background-position: 0 0, 38px 52px;
+  animation: dustDrift 28s linear infinite;
+}
+@keyframes dustDrift {
+  from { background-position: 0 0, 38px 52px; }
+  to { background-position: 0 -180px, 38px -110px; }
+}
+.masthead, .newspaper { max-width: 1240px; margin: 0 auto; }
+.masthead {
+  color: #ead8b5;
+  text-align: center;
+  padding: 4px 20px 25px;
+}
+.topline, .edition-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font: 600 .62rem/1.4 'DM Sans', sans-serif;
+  letter-spacing: .19em;
+}
+.masthead-rule { border-top: 1px solid #c6a775; margin: 13px 0; opacity: .8; }
+.masthead-rule.thick { border-top: 4px double #c6a775; margin-top: 18px; }
+.overline, .section-kicker {
+  font: 700 .67rem/1.5 'DM Sans', sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0 0 10px;
+}
+.masthead .overline { color: #d6b985; margin-top: 24px; }
+.masthead h1 {
+  font: 700 clamp(3.5rem, 9vw, 7.2rem)/.92 'UnifrakturCook', 'IM Fell English', Georgia, serif;
+  margin: 0;
+  color: #f1dfbb;
+  text-shadow: 2px 4px 0 #4a2818, 0 0 28px rgba(216,177,112,.12);
+}
+.tagline {
+  font: italic 1.18rem 'IM Fell English', Georgia, serif;
+  color: #e2c99e;
+  margin: 16px 0 22px;
+}
+.edition-row { align-items: center; }
+.newspaper {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(24px, 5vw, 66px);
+  background:
+    radial-gradient(ellipse at 8% 10%, rgba(148,103,48,.13), transparent 24%),
+    radial-gradient(ellipse at 90% 75%, rgba(148,103,48,.12), transparent 26%),
+    repeating-linear-gradient(8deg, transparent 0 9px, rgba(93,61,28,.025) 10px, transparent 11px 18px),
+    var(--paper);
+  border: 1px solid #b99b69;
+  box-shadow: 0 24px 70px var(--shadow), inset 0 0 55px rgba(104,68,29,.09);
+  overflow: hidden;
+}
+.newspaper::before {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(92,61,32,.22);
+  pointer-events: none;
+  z-index: -1;
+}
+.newspaper > * { position: relative; }
+.front-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(245px, .85fr);
+  gap: clamp(26px, 4vw, 48px);
+}
+.front-main { min-width: 0; }
+.hero-headline {
+  font: clamp(2.35rem, 4.5vw, 4.5rem)/.99 'IM Fell English', Georgia, serif;
+  margin: 5px 0 16px;
+  letter-spacing: -.035em;
+  max-width: 900px;
+}
+.deck {
+  font-size: 1.02rem;
+  font-style: italic;
+  line-height: 1.65;
+  border-bottom: 4px double var(--line);
+  padding-bottom: 20px;
+  color: #493321;
+}
+.lead { font-size: 1.04rem; line-height: 1.9; }
+.front-side {
+  border-left: 1px solid var(--line);
+  padding-left: 27px;
+}
+.front-side h3, .article-section h3 {
+  font: 1.62rem/1.16 'IM Fell English', Georgia, serif;
+  margin: 8px 0 12px;
+}
+.contents-list { padding-left: 21px; }
+.contents-list li { padding: 7px 0; border-bottom: 1px dotted #9c7a4e; }
+.contents-list a { color: var(--ink); text-decoration-color: rgba(133,61,43,.35); text-underline-offset: 3px; }
+.contents-list a:hover { color: var(--red); text-decoration-color: var(--red); }
+.pull-quote {
+  border-top: 3px double var(--line);
+  border-bottom: 3px double var(--line);
+  padding: 17px 10px;
+  margin: 30px 0;
+  text-align: center;
+}
+.quote-mark { font: 3.2rem/.8 Georgia, serif; color: var(--red); }
+.pull-quote p { font: italic 1.38rem/1.38 'IM Fell English', Georgia, serif; margin: 0 0 10px; }
+.pull-quote small {
+  font: 600 .62rem 'DM Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.fact-box, .note-box, .concepcion-box, .history-takeaway {
+  background: rgba(112,73,34,.08);
+  border: 1px solid rgba(76,48,22,.42);
+  padding: 19px 21px;
+  margin: 25px 0;
+}
+.fact-box strong { font: 1.8rem 'IM Fell English', Georgia, serif; }
+.ornament-divider {
+  text-align: center;
+  margin: 42px 0 24px;
+  border-top: 3px double var(--line);
+  height: 1px;
+}
+.ornament-divider span {
+  display: inline-block;
+  position: relative;
+  top: -19px;
+  background: var(--paper);
+  padding: 0 20px;
+  color: var(--red);
+  font-size: 1.45rem;
+}
+.article-section {
+  padding: 36px 0 42px;
+  border-bottom: 3px double var(--line);
+  scroll-margin-top: 25px;
+}
+.section-heading { text-align: center; margin: 0 auto 34px; max-width: 880px; }
+.section-heading > span {
+  display: inline-block;
+  font: 700 .64rem 'DM Sans', sans-serif;
+  letter-spacing: .22em;
+  color: var(--red);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 15px;
+}
+.section-heading h2 {
+  font: clamp(2.15rem, 4.2vw, 3.55rem)/1.05 'IM Fell English', Georgia, serif;
+  margin: 14px 0 8px;
+}
+.section-heading p { font-style: italic; margin: 0; color: var(--muted); }
+.two-column {
+  columns: 2;
+  column-gap: 42px;
+  column-rule: 1px solid rgba(66,43,23,.28);
+}
+.two-column > * { break-inside: avoid; }
+.two-column p { margin-top: 0; }
+.note-box { font-size: .9rem; }
+.caution-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin: 22px 0; }
+.caution-grid > div {
+  padding: 16px 17px;
+  border-top: 2px solid var(--line);
+  background: rgba(255,248,222,.32);
+}
+.caution-grid b { font: 1.15rem 'IM Fell English', Georgia, serif; }
+.caution-grid p { font-size: .87rem; margin: 7px 0 0; }
+.moving-frame {
+  margin: 20px 0 26px;
+  padding: 9px;
+  background: #302015;
+  border: 1px solid #80603b;
+  box-shadow: 4px 6px 0 rgba(46,28,14,.18), 0 10px 24px rgba(46,28,14,.13);
+  transform: rotate(-.25deg);
+}
+.media-stage { aspect-ratio: 16/10; position: relative; overflow: hidden; background: #21160f; }
+.media-stage img, .media-stage video, .media-stage iframe {
+  width: 100%; height: 100%; display: block; object-fit: cover; border: 0;
+}
+.media-stage img { filter: sepia(.55) contrast(1.08) saturate(.76); animation: photoLife 15s ease-in-out infinite alternate; }
+.media-stage video { filter: sepia(.35) contrast(1.08); }
+@keyframes photoLife {
+  from { transform: scale(1.02) translate(-.4%,0); }
+  to { transform: scale(1.1) translate(.6%,-.8%); }
+}
+.media-placeholder {
+  height: 100%; min-height: 190px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #ddc69f;
+  background: linear-gradient(rgba(35,22,13,.25),rgba(35,22,13,.65)),
+    repeating-linear-gradient(135deg,#352317 0 10px,#49311f 10px 20px);
+  padding: 20px;
+}
+.placeholder-mark { font-size: 2.7rem; }
+.placeholder-title { font: 1.25rem 'IM Fell English', Georgia, serif; letter-spacing: .1em; }
+.media-placeholder small { font: .65rem 'DM Sans', sans-serif; opacity: .78; margin-top: 8px; }
+.moving-frame figcaption { color: #e8d3ad; font: italic .68rem Georgia, serif; padding: 8px 3px 2px; }
+.status-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; margin: 22px 0 30px; }
+.status-card {
+  padding: 21px;
+  border: 1px solid #98784f;
+  background: rgba(255,246,218,.34);
+  box-shadow: 0 5px 14px rgba(65,43,21,.06);
+}
+.status-card .number { font: 2.1rem 'IM Fell English', Georgia, serif; color: var(--red); }
+.status-card h4 { font: 1.42rem 'IM Fell English', Georgia, serif; margin: 3px 0 10px; }
+.status-card p { font-size: .85rem; margin: 0; }
+.concepcion-box { border: 2px solid #80613d; background: rgba(107,68,29,.1); }
+.concepcion-box h3 { margin-top: 0; }
+.concepcion-box p { margin-bottom: 10px; }
+.history-takeaway { border-left: 5px solid var(--red); }
+.history-takeaway ul { padding-left: 22px; margin-bottom: 0; }
+.history-takeaway li { margin: 9px 0; }
+.inheritance-list { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px 24px; }
+.inheritance-list > div {
+  display: grid; grid-template-columns: 38px 1fr; align-items: start;
+  border-bottom: 1px dotted #98784f; padding: 10px 0;
+}
+.inheritance-list b { font: 1.5rem 'IM Fell English', Georgia, serif; color: var(--red); }
+.inheritance-list p { margin: 0; font-size: .9rem; }
+.roles-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 22px 0; }
+.roles-grid > div { border-top: 2px solid var(--line); padding: 12px 14px; background: rgba(255,247,220,.3); }
+.roles-grid b { font: 1.1rem 'IM Fell English', Georgia, serif; }
+.roles-grid p { font-size: .82rem; margin: 5px 0 0; }
+.connection-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+.connection-grid article { border: 1px solid #98784f; padding: 20px; background: rgba(255,248,224,.28); }
+.connection-grid article:last-child { grid-column: 1/-1; }
+.connection-grid span { font: 2rem 'IM Fell English', Georgia, serif; color: var(--red); }
+.connection-grid h3 { margin: 0 0 8px; }
+.connection-grid p { margin: 0; font-size: .9rem; }
+.ink-list { padding-left: 21px; }
+.ink-list li { padding: 0 0 11px 3px; }
+.wide-quote { max-width: 820px; margin: 38px auto 10px; }
+.conclusion-section { background: rgba(112,73,34,.065); padding: 36px 28px; margin-top: 22px; }
+.references ol { max-width: 900px; margin: auto; }
+.references li { padding: 9px 0; }
+.source-note {
+  border-top: 1px dotted #98784f;
+  margin-top: 22px; padding-top: 15px;
+  font-size: .82rem; font-style: italic;
+}
+.paper-footer { text-align: center; padding: 38px 0 5px; }
+.footer-rule { border-top: 5px double var(--line); margin-bottom: 18px; }
+.paper-footer p { font: 2.2rem 'UnifrakturCook', 'IM Fell English', serif; margin: 0; }
+.paper-footer small { font: .61rem 'DM Sans', sans-serif; letter-spacing: .14em; }
+.reveal-ready { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-ready.is-visible { opacity: 1; transform: translateY(0); }
+@media (max-width: 900px) {
+  body { padding: 18px 12px 45px; }
+  .front-grid { grid-template-columns: 1fr; }
+  .front-side { border-left: 0; border-top: 2px solid var(--line); padding: 23px 0 0; }
+  .status-grid { grid-template-columns: 1fr; }
+  .roles-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 620px) {
+  body { padding: 12px 7px 30px; }
+  .masthead { padding-inline: 8px; }
+  .topline, .edition-row { justify-content: center; flex-wrap: wrap; text-align: center; font-size: .52rem; }
+  .masthead h1 { font-size: clamp(3rem, 15vw, 4.1rem); }
+  .tagline { font-size: 1rem; }
+  .newspaper { padding: 24px 18px; }
+  .newspaper::before { inset: 7px; }
+  .two-column { columns: 1; }
+  .caution-grid, .inheritance-list, .connection-grid { grid-template-columns: 1fr; }
+  .connection-grid article:last-child { grid-column: auto; }
+  .roles-grid { grid-template-columns: 1fr; }
+  .section-heading h2 { font-size: 2.25rem; }
+  .hero-headline { font-size: 2.5rem; }
+  .lead { font-size: .98rem; }
+  .conclusion-section { padding: 27px 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .reveal-ready { opacity: 1; transform: none; }
+}
+      
+
+
+/* TABLE */
+/* ---------- Historical table sa loob ng overlay ---------- */
+
+.historical-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-align: left;
+  color: #f1dfbd;
+  font-family: "IM Fell English", Georgia, serif;
+  font-size: clamp(12px, 1.3vw, 18px);
+  line-height: 1.45;
+}
+
+/* header */
+.historical-table thead th {
+  font-family: "IM Fell English SC", "IM Fell English", serif;
+  font-weight: 400;
+  font-size: clamp(11px, 1.15vw, 16px);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fdeeb8;
+  padding: 0 12px 10px;
+  border-bottom: 2px solid #e8d3a6;
+}
+
+/* mga cell */
+.historical-table td {
+  vertical-align: top;
+  padding: 14px 12px;
+  border-bottom: 1px solid rgba(241, 223, 189, .3);
+}
+.historical-table td + td,
+.historical-table th + th { border-left: 1px solid rgba(241, 223, 189, .2); }
+
+/* lapad ng bawat column (kabuuan = 100%) */
+.historical-table th:nth-child(1), .historical-table td:nth-child(1) { width: 20%; }
+.historical-table th:nth-child(2), .historical-table td:nth-child(2) { width: 27%; }
+.historical-table th:nth-child(3), .historical-table td:nth-child(3) { width: 43%; }
+.historical-table th:nth-child(4), .historical-table td:nth-child(4) { width: 32%; }
+.historical-table th:nth-child(5), .historical-table td:nth-child(5) { width: 28%; }
+
+/* petsa: mas malaki at maliwanag */
+.historical-table td:first-child {
+  font-family: "IM Fell English SC", "IM Fell English", serif;
+  font-size: 1.15em;
+  letter-spacing: .06em;
+  color: #fdeeb8;
+}
+
+/* listahan ng mga tauhan: maliit na diamond bilang bullet */
+.historical-table ul { list-style: none; margin: 0; padding: 0; }
+.historical-table li { position: relative; padding-left: 16px; margin-bottom: 4px; }
+.historical-table li::before {
+  content: ""; position: absolute; left: 1px; top: .55em;
+  width: 6px; height: 6px; background: #e8d3a6; transform: rotate(45deg);
+}
+
+
+/* Phone: ginagawang magkakapatong na card ang table */
+@media (max-width: 760px) {
+  .tl-overlay { align-items: flex-start; padding: 5%; }
+  .historical-table, .historical-table tbody, .historical-table tr, .historical-table td { display: block; width: 100% !important; }
+  .historical-table thead { display: none; }
+  .historical-table td { border: 0 !important; border-bottom: 1px solid rgba(241, 223, 189, .25) !important; padding: 8px 2px; }
+  .historical-table td::before {
+    display: block; margin-bottom: 2px;
+    font: 400 11px/1.2 "IM Fell English SC", serif; letter-spacing: .14em; text-transform: uppercase; color: #fdeeb8;
+  }
+  .historical-table td:nth-child(1)::before { content: "Petsa (1896)"; }
+  .historical-table td:nth-child(2)::before { content: "Lugar"; }
+  .historical-table td:nth-child(3)::before { content: "Pangyayari at Pagkilos"; }
+  .historical-table td:nth-child(4)::before { content: "Mga Pangunahing Tauhan"; }
+  .historical-table td:nth-child(5)::before { content: "Batayang Sanggunian"; }
+}

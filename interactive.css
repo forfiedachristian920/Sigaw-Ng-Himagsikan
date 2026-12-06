@@ -1,0 +1,141 @@
+/* interactive.css — i-load PAGKATAPOS ng style.css */
+
+/* ---------- Walang scroll ---------- */
+html, body { height: 100%; overflow: hidden !important; }
+body { display: flex; flex-direction: column; padding: 8px 14px 12px !important; }
+.reading-progress span, #reading-progress-bar { width: var(--gz-progress, 0%) !important; }
+.ornament-divider, .paper-footer { display: none !important; }
+
+/* ---------- Masthead (compact para kasya sa isang screen) ---------- */
+.masthead { flex: none; align-self: stretch; max-width: none !important; margin: 0 !important; padding: 2px 20px 6px !important; }
+.masthead h1 { font-size: clamp(30px, 7vh, 66px) !important; line-height: 1 !important; margin: .05em 0 !important; }
+.masthead .overline { margin: 4px 0 0 !important; }
+.masthead .tagline { margin: 2px 0 4px !important; font-size: clamp(11px, 1.8vh, 17px) !important; }
+.masthead .masthead-rule { margin: 4px 0 !important; }
+.masthead .masthead-rule.thick { margin-top: 5px !important; }
+.masthead .topline, .masthead .edition-row { font-size: clamp(8px, 1.25vh, 11px) !important; }
+@media (max-height: 820px) { .masthead .overline, .masthead .tagline { display: none !important; } }
+@media (max-height: 640px) { .masthead .edition-row { display: none !important; } }
+
+/* ---------- Newspaper texture sa <main class="newspaper"> ---------- */
+main.newspaper {
+  flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column;
+  overflow: hidden; width: auto !important; max-width: none !important;
+  margin: 0 !important; padding: 0 !important;
+  touch-action: pan-y; cursor: grab;
+  background-color: #eadfc2;
+  background-image:
+    radial-gradient(ellipse at center, transparent 55%, rgba(95, 62, 20, .30) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .28  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .6' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .28  0 0 0 0 .12  0 0 0 .28 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>"),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .03) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #f3ebd2, #e4d8b8);
+  box-shadow: 0 24px 70px var(--shadow), inset 0 0 90px rgba(120, 85, 35, .35);
+}
+main.newspaper.swiping { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+
+/* ---------- Entablado at mga pahina (3D flip) ---------- */
+.gz-stage { position: relative; flex: 1; min-height: 0; perspective: 1800px; }
+main.newspaper .gz-page {
+  position: absolute; inset: 0; margin: 0; padding: 10px 22px 0;
+  display: flex; flex-direction: column; background: none; border-bottom: 0; scroll-margin: 0;
+  opacity: 0; visibility: hidden; pointer-events: none; transform-origin: left center;
+  transform: translateX(60px) rotateY(-18deg) scale(.97);
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s, visibility 0s .8s;
+}
+main.newspaper .gz-page.past { transform: translateX(-60px) rotateY(18deg) scale(.97); }
+main.newspaper .gz-page.on {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+  transition: transform .8s cubic-bezier(.2, .8, .2, 1), opacity .6s, visibility 0s;
+}
+.gz-page > .section-heading { flex: none; margin: 0 0 8px !important; }
+.gz-page > .section-heading h2 { font-size: clamp(20px, 3.6vh, 34px) !important; }
+.gz-slides { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.gz-slide {
+  position: absolute; inset: 0; overflow-y: auto; scrollbar-width: none;
+  opacity: 0; visibility: hidden; transform: translateY(18px);
+  transition: opacity .45s, transform .45s, visibility 0s .45s;
+}
+.gz-slide::-webkit-scrollbar { display: none; }
+.gz-slide.before { transform: translateY(-18px); }
+.gz-slide.on { opacity: 1; visibility: visible; transform: none; transition: opacity .45s, transform .45s, visibility 0s; }
+.gz-slide-in { padding: 4px 18px 36px; }
+
+/* ---------- Page indicators (diamond) — walang nav bar ---------- */
+.gz-dots { position: absolute; left: 0; right: 0; bottom: 10px; z-index: 5; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; pointer-events: none; }
+.gz-dots i { pointer-events: auto; width: 11px; height: 11px; border: 1px solid var(--ink); transform: rotate(45deg); cursor: pointer; transition: background .25s, transform .25s; }
+.gz-dots i:hover { transform: rotate(45deg) scale(1.4); }
+.gz-dots i.on { background: var(--red); border-color: var(--red); }
+
+@media (prefers-reduced-motion: reduce) {
+  main.newspaper .gz-page, .gz-slide { transition: none !important; }
+}
+
+/* ---------- Pagkasya sa isang screen ---------- */
+.gz-slide-in { line-height: 1.55; }
+.gz-slide-in.cols { column-count: 2; column-gap: 40px; column-rule: 1px solid rgba(66, 43, 23, .28); }
+.gz-slide-in.cols > * { break-inside: avoid-column; }
+.gz-slide-in.cols > h3 { column-span: all; margin-top: 0; }
+.gz-slide-in.cols > h3 + p, .gz-slide-in.cols > h3 + ul { margin-top: 0; }
+.gz-slide .media-stage { aspect-ratio: auto; width: 100%; height: 30vh; min-height: 0; }
+.gz-slide .hero-frame .media-stage { height: 25vh; }
+.gz-slide .moving-frame { margin: 8px 0 12px; }
+.gz-slide .hero-headline { font-size: clamp(1.6rem, 3.3vw, 3rem); margin: 2px 0 10px; }
+.gz-slide .pull-quote { margin: 16px 0; padding: 10px; }
+.gz-slide .fact-box, .gz-slide .note-box, .gz-slide .concepcion-box, .gz-slide .history-takeaway { margin: 12px 0; padding: 14px 18px; }
+.gz-slide .status-grid, .gz-slide .roles-grid, .gz-slide .caution-grid { margin: 10px 0; }
+.gz-slide .deck { padding-bottom: 12px; }
+
+/* ---------- Phone ---------- */
+@media (max-width: 700px) {
+  body { padding: 6px 6px 8px !important; }
+  .masthead { padding: 0 8px 4px !important; }
+  .masthead .overline, .masthead .tagline, .masthead .edition-row, .masthead .topline { display: none !important; }
+  .masthead h1 { font-size: clamp(26px, 8vw, 40px) !important; }
+  main.newspaper .gz-page { padding: 6px 10px 0; }
+  .gz-slide-in.cols { column-count: 1; }
+}
+
+
+/* ---------- Top nav buttons (sa ilalim ng linya ng masthead) ---------- */
+.gz-topnav { position: relative; display: flex; justify-content: space-between; gap: clamp(8px, 2vw, 28px); margin: 8px 12px 0; padding-bottom: 14px; font-family: "Libre Baskerville", Georgia, serif; text-transform: uppercase; overflow-x: auto; scrollbar-width: none; }
+.gz-topnav::-webkit-scrollbar { display: none; }
+.gz-topnav a { flex: 1 1 0; min-width: max-content; text-align: center; padding: 5px 10px; font-size: clamp(10px, 1.1vw, 14px); line-height: 1.5; color: #f1dfbd; background: #4a3320; border: 1px solid #e8d3a6; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s; }
+.gz-topnav a:hover, .gz-topnav a.active { background: #fdeeb8; color: #2b1c10; }
+.gz-topnav-line { position: absolute; bottom: 2px; left: 0; width: 0; height: 4px; border-radius: 3px; background: #fdeeb8; transition: left .4s cubic-bezier(.25, .8, .25, 1), width .4s cubic-bezier(.25, .8, .25, 1); }
+@media (max-width: 700px) { .gz-topnav { margin: 6px 0 0; } }
+
+
+/* ---------- Timeline page ---------- */
+.gz-timeline { text-align: center; padding: 1vh 2% 0; color: #3b2c20; }
+.tl-title { font: 400 clamp(36px, 7.2vw, 96px)/1 "IM Fell English", Georgia, serif; text-transform: uppercase; letter-spacing: .5em; margin: 0 -.5em 0 0; text-shadow: 0 0 1px rgba(0,0,0,.4); }
+.tl-sub { font: 400 clamp(13px, 2.2vw, 30px)/1.2 "IM Fell English SC", "IM Fell English", Georgia, serif; text-transform: uppercase; letter-spacing: .42em; margin: .5em -.42em 0 0; }
+.tl-track { position: relative; display: flex; justify-content: space-between; margin: clamp(60px, 11vh, 120px) 3% 0; }
+.tl-track::before { content: ""; position: absolute; left: 2%; right: 2%; top: 50%; height: 4px; transform: translateY(-50%); background: #8b6f55; border-radius: 2px; }
+.tl-pt { position: relative; width: clamp(26px, 3.4vw, 46px); height: clamp(26px, 3.4vw, 46px); padding: 0; border: 0; background: none; cursor: pointer; }
+.tl-pt > i { position: absolute; inset: 14%; background: #4a331d; border: 1px solid #1d130a; transform: rotate(45deg); transition: transform .25s, background .25s; }
+.tl-pt:hover > i, .tl-pt:focus-visible > i { transform: rotate(45deg) scale(1.22); background: #6b4a2a; }
+.tl-pt:focus-visible { outline: none; }
+.tl-lbl { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 clamp(9px, 1.15vw, 16px)/1 "Libre Baskerville", Georgia, serif; letter-spacing: .1em; color: #1d130a; text-shadow: none; }
+.tl-pt.up .tl-lbl { bottom: calc(100% + 8px); }
+.tl-pt.down .tl-lbl { top: calc(100% + 8px); }
+.tl-info { display: none; }
+@media (max-width: 700px) { .tl-lbl { white-space: normal; width: 64px; text-align: center; letter-spacing: .04em; } .tl-title { letter-spacing: .25em; margin-right: -.25em; } }
+
+/* Overlay: kayumanggi, 85% opacity, sa loob lang ng papel */
+.tl-overlay { position: absolute; inset: 0; z-index: 6; background: rgba(74, 51, 29, .97); color: #f1dfbd; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6%; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; }
+.tl-overlay.on { opacity: 1; visibility: visible; transition: opacity .3s; }
+.tl-card { max-width: 780px; font-family: "IM Fell English", Georgia, serif; }
+.tl-card h3 { font: 400 clamp(26px, 4vw, 52px)/1.1 "IM Fell English SC", "IM Fell English", serif; letter-spacing: .12em; margin: 0 0 .4em; color: #fdeeb8; }
+.tl-card p { font-size: clamp(16px, 1.9vw, 24px); line-height: 1.5; margin: 0; }
+
+/* Arrow buttons sa sulok */
+.gz-arrow { position: absolute; bottom: 8px; z-index: 5; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; background: rgba(230, 215, 190, .55); border: 1px solid #6b5239; cursor: pointer; transition: background .2s, opacity .2s; }
+.gz-arrow.l { left: 8px; } .gz-arrow.r { right: 8px; }
+.gz-arrow:hover:not(:disabled) { background: rgba(255, 245, 225, .95); }
+.gz-arrow:disabled { opacity: .55; cursor: default; }
+.gz-arrow i { width: 0; height: 0; border: 6px solid transparent; }
+.gz-arrow.l i { border-right: 10px solid #6b5239; border-left: 0; }
+.gz-arrow.r i { border-left: 10px solid #6b5239; border-right: 0; }
+.gz-dots i { background: #e9ddc6; border-color: #8a6f4d; }
+.gz-dots i.on { background: #6b5239; border-color: #4a3320; }

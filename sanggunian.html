@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mga sanggunian ng The Historical Gazette.">
+
+  <title>The Historical Gazette | Mga Sanggunian</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interactive.css">
+  <link rel="stylesheet" href="sanggunian.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
+  <script src="transitions.js"></script>
+  <link rel="preload" href="homemusic.mp3" as="audio" type="audio/mpeg">
+<link rel="preload" href="contentmusic.mp3" as="audio" type="audio/mpeg">
+</head>
+
+<body>
+<audio id="contentMusic" loop preload="auto">
+    <source src="contentmusic.mp3" type="audio/mpeg">
+</audio>
+<script src="music.js"></script>
+
+  <div class="reading-progress" aria-hidden="true">
+    <span id="reading-progress-bar"></span>
+  </div>
+
+  <div class="dust-layer" aria-hidden="true"></div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead" id="top">
+
+    <div class="topline">
+      <span>ISANG PAMBANSANG PATALASTAS NG KASAYSAYAN</span>
+      <span>EDISYONG PANGKASAYSAYAN • BLG. 1589</span>
+    </div>
+
+    <div class="masthead-rule"></div>
+
+    <p class="overline">MGA TALA MULA SA NAKARAAN</p>
+
+    <h1>Cry Of Rebellion</h1>
+
+    <p class="tagline">
+      Mga Kuwento, Kaugalian, at Pamana ng mga Sinaunang Tagalog
+    </p>
+
+    <div class="edition-row">
+      <span>ESPESYAL NA EDISYON</span>
+      <span>21 OKTUBRE 1589 • NAGCARLAN</span>
+      <span>HALAGA: ISANG PAGSUSURI</span>
+    </div>
+
+    <div class="masthead-rule thick"></div>
+
+    <!-- TOP NAVIGATION -->
+    <nav class="gz-topnav" id="gzTopnav" aria-label="Mga pahina">
+
+      <a href="HOME.html">Panimulang Pahina</a>
+      <a href="kronolohiya.html">Kronolohiya</a>
+      <a href="salaysay.html">Mga Salaysay</a>
+      <a href="lokasyon.html">Lokasyon</a>
+      <a href="hatol.html">Hatol</a>
+      <a href="sanggunian.html" class="active">Mga Sanggunian</a>
+
+      <span class="gz-topnav-line" id="gzTopnavLine"></span>
+
+    </nav>
+  </header>
+
+
+  <!-- NEWSPAPER / PAGE SLIDES -->
+  <main class="newspaper" id="front">
+
+    <!-- PAGE 1 -->
+    <section class="sg-page" aria-label="Mga Sanggunian - Page 1">
+
+      <h2 class="sg-title">Mga Sanggunian</h2>
+
+      <div class="sg-cols">
+
+        <!-- LEFT COLUMN -->
+        <ul class="sg-list">
+
+          <li class="sg-ref">
+            Agoncillo, T. A. (1956).
+            <em>The revolt of the masses: The story of Bonifacio and the Katipunan.</em>
+            University of the Philippines Press.
+          </li>
+
+          <li class="sg-ref">
+            Agoncillo, T. A., &amp; Alfonso, O. M. (1969).
+            <em>History of the Filipino people.</em>
+            Malaya Books.
+          </li>
+          <li class="sg-ref">
+            Alvarez, S. V. (1992).
+            <em>The Katipunan and the revolution: Memoirs of a general</em>
+            (P. C. S. Malay, Trans.).
+            Ateneo de Manila University Press.
+            (Original work published 1927)
+          </li>
+          <li class="sg-ref">
+            Antiporda, D. D., Baslag, M. T. L.,
+            Delos Angeles, E. B. O., Gregorio, R. M. C.,
+            &amp; Pelayo, S. A. E. (2023).
+            Kataastaasan, Kagalanggalang na Katipunan ng mga Anak ng Bayan:
+            A history.
+            <em>International Journal of Research Publication and Reviews,
+            4</em>(12), 1817–1820.
+
+            <a href="https://ijrpr.com/uploads/V4ISSUE12/IJRPR20293.pdf"
+               target="_blank" rel="noopener noreferrer">
+              https://ijrpr.com/uploads/V4ISSUE12/IJRPR20293.pdf
+            </a>
+          </li>
+          <li class="sg-ref">
+          Aquino, C. C. (1992, April 1).
+          <em>Proclamation No. 884: Declaring 1992 as the centennial year
+          of the founding of the Katipunan in consonance with the Decade
+          of Filipino Nationalism and designating the National Historical
+          Institute and the City Government of Manila to take charge of
+          the commemoration thereof.</em>
+          Republic of the Philippines.
+          <a href="https://lawphil.net/executive/proc/proc1992/proc_884_1992.html"
+             target="_blank" rel="noopener noreferrer">
+            https://lawphil.net/executive/proc/proc1992/proc_884_1992.html
+          </a>
+        </li>
+        </ul>
+
+        <!-- RIGHT COLUMN -->
+        <ul class="sg-list">
+
+          <li class="sg-ref">
+          Ateneo de Manila University. (n.d.).
+          [Article/document available through Archium Ateneo, article 1032].
+          Archium Ateneo.
+          <a href="https://archium.ateneo.edu/cgi/viewcontent.cgi?article=1032&amp;context=history-faculty-pubs"
+             target="_blank" rel="noopener noreferrer">
+            https://archium.ateneo.edu/cgi/viewcontent.cgi?article=1032&amp;context=history-faculty-pubs
+          </a>
+        </li>
+
+          <li class="sg-ref">
+          Ateneo de Manila University. (n.d.).
+          [Article/document available through Archium Ateneo, article 4574].
+          Archium Ateneo.
+          <a href="https://archium.ateneo.edu/cgi/viewcontent.cgi?article=4574&amp;context=phstudies"
+             target="_blank" rel="noopener noreferrer">
+            https://archium.ateneo.edu/cgi/viewcontent.cgi?article=4574&amp;context=phstudies
+          </a>
+        </li>
+        <li class="sg-ref">
+          Ateneo de Manila University. (n.d.).
+          [Article/document available through Archium Ateneo, article 4950].
+          Archium Ateneo.
+          <a href="https://archium.ateneo.edu/cgi/viewcontent.cgi?article=4950&amp;context=phstudies"
+             target="_blank" rel="noopener noreferrer">
+            https://archium.ateneo.edu/cgi/viewcontent.cgi?article=4950&amp;context=phstudies
+          </a>
+        </li>
+        <li class="sg-ref">
+          Borromeo-Buehler, S. (1998).
+          <em>The cry of Balintawak: A contrived controversy:
+          A textual analysis with appended documents.</em>
+          Ateneo de Manila University Press.
+        </li>
+        <li class="sg-ref">
+          CultuRed: Philippine Cultural Education Online. (2015).
+          <em>Unang sigaw.</em>
+          <a href="https://philippineculturaleducation.com.ph/unang-sigaw/"
+             target="_blank" rel="noopener noreferrer">
+            https://philippineculturaleducation.com.ph/unang-sigaw/
+          </a>
+        </li>
+        </ul>
+
+
+      </div>
+    </section>
+
+
+    <!-- PAGE 2 -->
+    <section class="sg-page" aria-label="Mga Sanggunian - Page 2">
+
+      <h2 class="sg-title">Mga Sanggunian</h2>
+
+      <div class="sg-cols">
+
+        <!-- LEFT COLUMN -->
+        <ul class="sg-list">
+
+          <li class="sg-ref">
+          Escandor, J. (n.d.).
+          <em>Cry of Pugadlawin: Historical analysis &amp; arguments.</em>
+          StudyLib.
+          <a href="https://studylib.net/doc/25981661/cry-of-pugadlawin"
+             target="_blank" rel="noopener noreferrer">
+            https://studylib.net/doc/25981661/cry-of-pugadlawin
+          </a>
+        </li>
+        <li class="sg-ref">
+          Guerrero, M. C., Encarnacion, E. N., &amp; Villegas, R. N.
+          (2003, June 6).
+          <em>Balintawak: The cry for a nationwide revolution.</em>
+          National Commission for Culture and the Arts.
+          <a href="https://ncca.gov.ph/about-culture-and-arts/in-focus/balintawak-the-cry-for-a-nationwide-revolution/"
+             target="_blank" rel="noopener noreferrer">
+            https://ncca.gov.ph/about-culture-and-arts/in-focus/balintawak-the-cry-for-a-nationwide-revolution/
+          </a>
+        </li>
+        <li class="sg-ref">
+          Jarabe, M. I., Jr. (n.d.).
+          <em>Cry of Balintawak</em> [Course presentation].
+          Scribd.
+          <a href="https://www.scribd.com/document/811768501/Cry-of"
+             target="_blank" rel="noopener noreferrer">
+            https://www.scribd.com/document/811768501/Cry-of
+          </a>
+        </li>
+        <li class="sg-ref">
+          Kahimyang Project. (n.d.-a).
+          <em>Briccio Brígido Pantas y Maranan: Katipunan's secretary
+          of justice and his legacy.</em>
+          <a href="https://kahimyang.com/articles/3288/briccio-pantas-katipunans-secretary-of-justice"
+             target="_blank" rel="noopener noreferrer">
+            https://kahimyang.com/articles/3288/briccio-pantas-katipunans-secretary-of-justice
+          </a>
+        </li>
+        <li class="sg-ref">
+          Kalaw, T. M. (1925).
+          <em>The Philippine revolution.</em>
+          Manila Book Company.
+        </li>
+        </ul>
+
+        <!-- RIGHT COLUMN -->
+        <ul class="sg-list">
+
+          <li class="sg-ref">
+          Manag, N. S. (n.d.).
+          <em>Module 9: The Cry of Pugadlawin or Cry of Balintawak</em>
+          [Course module].
+          <a href="https://d1wqtxts1xzle7.cloudfront.net/67356552/Module_9_The_Cry_of_Pugad_lawin_or_Cry_of_Balintawak-libre.pdf"
+             target="_blank" rel="noopener noreferrer">
+            https://d1wqtxts1xzle7.cloudfront.net/67356552/Module_9_The_Cry_of_Pugad_lawin_or_Cry_of_Balintawak-libre.pdf
+          </a>
+        </li>
+        <li class="sg-ref">
+          Masangkay, G. (1932, August 21).
+          <em>A Katipunero speaks.</em>
+          <em>The Sunday Tribune Magazine.</em>
+        </li>
+        <li class="sg-ref">
+          Montejo, J. J. (2024).
+          Ang Unang Sigaw ng Himagsikan: Isang pagsusuring aklat sa
+          <em>The Cry of Balintawak: A Contrived Controversy</em>
+          ni Soledad Borromeo-Buehler.
+          <em>Mabini Review, 13</em>(1), 29–50.
+          <a href="https://publishing.pup.edu.ph/ojs/index.php/MabRev/article/view/11"
+             target="_blank" rel="noopener noreferrer">
+            https://publishing.pup.edu.ph/ojs/index.php/MabRev/article/view/11
+          </a>
+        </li>
+        <li class="sg-ref">
+          National Historical Commission of the Philippines. (n.d.).
+          <em>Ang Sigaw ng Pugadlawin (1896).</em>
+          <a href="https://philhistoricsites.nhcp.gov.ph/registry_database/ang-sigaw-ng-pugadlawin-1896/"
+             target="_blank" rel="noopener noreferrer">
+            https://philhistoricsites.nhcp.gov.ph/registry_database/ang-sigaw-ng-pugadlawin-1896/
+          </a>
+        </li>
+        <li class="sg-ref">
+          National Historical Commission of the Philippines. (2012,
+          September 4).
+          <em>The Cry of Pugadlawin.</em>
+        </li>
+      
+
+        </ul>
+
+      </div>
+    </section>
+    
+    <!-- PAGE 3 -->
+    <section class="sg-page" aria-label="Mga Sanggunian - Page 2">
+
+      <h2 class="sg-title">Mga Sanggunian</h2>
+
+      <div class="sg-cols">
+
+        <!-- LEFT COLUMN -->
+        <ul class="sg-list">
+
+        <li class="sg-ref">
+          National Historical Institute. (1978).
+          <em>Minutes of the Katipunan.</em>
+          National Historical Institute.
+        </li>
+
+        <li class="sg-ref">
+          Philippine Business for Education. (n.d.).
+          <em>Philippine Revolution.</em>
+          <a href="https://pbed.ph/module/philippine-revolution/"
+             target="_blank" rel="noopener noreferrer">
+            https://pbed.ph/module/philippine-revolution/
+          </a>
+        </li>
+
+        <li class="sg-ref">
+          Richardson, J. (2013).
+          <em>The light of liberty: Documents and studies on the Katipunan,
+          1892–1897.</em>
+          Ateneo de Manila University Press.
+          <a href="https://www.kasaysayan-kkk.info/home"
+             target="_blank" rel="noopener noreferrer">
+            https://www.kasaysayan-kkk.info/home
+          </a>
+        </li>
+
+        <li class="sg-ref">
+          Richardson, J. (n.d.).
+          <em>Katipunan: Documents and studies.</em>
+          <a href="https://www.kasaysayan-kkk.info/home"
+             target="_blank" rel="noopener noreferrer">
+            https://www.kasaysayan-kkk.info/home
+          </a>
+        </li>
+        
+        <li class="sg-ref">
+          Samson, V. (2006).
+          The Cry of Balintawak (August 26, 1896).
+          In A. V. de Viana (Ed.),
+          <em>The I-stories: The Philippine revolution and the
+          Filipino-American war as told by its eyewitnesses and
+          participants</em> (pp. 54–56).
+          University of Santo Tomas Publishing House.
+          <a href="https://books.google.com/books/about/The_I_stories.html?id=L_ZwAAAAAMAAJ"
+             target="_blank" rel="noopener noreferrer">
+            https://books.google.com/books/about/The_I_stories.html?id=L_ZwAAAAAMAAJ
+          </a>
+        </li>
+        <li class="sg-ref">
+          Schumacher, J. N. (1973).
+          <em>The Propaganda Movement, 1880–1895: The creators of a
+          Filipino consciousness, the makers of revolution.</em>
+          Solidaridad Publishing House.
+        </li>
+
+        </ul>
+
+        <!-- RIGHT COLUMN -->
+        <ul class="sg-list">
+
+          <li class="sg-ref">
+          Schumacher, J. N. (1997).
+          <em>The Propaganda Movement, 1880–1895: The creation of a
+          Filipino consciousness, the making of the revolution</em>
+          (Rev. ed.).
+          Ateneo de Manila University Press.
+        </li>
+        <li class="sg-ref">
+          Valenzuela, P. (1978).
+          Memoirs of Dr. Pio Valenzuela.
+          In <em>Minutes of the Katipunan</em> (pp. 91–109).
+          National Historical Institute.
+          (Original work published 1964)
+        </li>
+        <li class="sg-ref">
+          Zaide, G. F., &amp; Zaide, S. M. (1990).
+          <em>Documentary sources of Philippine history</em>
+          (Vol. 8).
+          National Book Store.
+        </li>
+        </ul>
+
+      </div>
+    </section>
+  </main>
+  <!-- EXISTING NAVIGATION SYSTEM -->
+  <script src="interactive.js"></script>
+</body>
+</html>

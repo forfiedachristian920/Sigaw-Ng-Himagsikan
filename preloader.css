@@ -1,0 +1,106 @@
+/* =====================================================================
+   preloader.css — Sigaw ng Himagsikan: pergamino + selyong pula + typewriter
+   Lahat ng class ay may prefix na "preloader" para hindi makabangga sa style.css mo.
+   Ginagamit ang mga kulay/font ng site mo: --bg #1c130b, --cream #f1dfbd,
+   UnifrakturCook (titulo) at IM Fell English (teksto).
+   ===================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=UnifrakturCook:wght@700&display=swap");
+
+/* hindi gumagalaw ang page habang naglo-load */
+html.preloader-lock, html.preloader-lock body { overflow: hidden !important; overscroll-behavior: none; }
+
+.preloader {
+  --preloader-bg: #1c130b;
+  --preloader-ink: #2e1c0e;
+  --preloader-cream: #f1dfbd;
+  --preloader-wax: #8f2d28;
+  position: fixed; inset: 0; z-index: 2147483000; overflow: hidden;
+  display: grid; place-items: center;
+  background: var(--preloader-bg);
+  opacity: 1; pointer-events: auto;
+}
+.preloader.preloader--out { opacity: 0; pointer-events: none; transition: opacity .9s ease; }
+
+/* ---------- 1) pergamino: dahan-dahang lumilitaw ---------- */
+.preloader__parchment {
+  position: absolute; inset: 0; opacity: 0; transform: scale(1.05); filter: brightness(.55) sepia(.5);
+  background-color: #d9c49f;
+  background-image:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 244, 214, .6), transparent 62%),
+    radial-gradient(ellipse at 12% 16%, rgba(120, 76, 30, .30), transparent 38%),
+    radial-gradient(ellipse at 90% 82%, rgba(110, 66, 26, .32), transparent 42%),
+    radial-gradient(ellipse at 74% 10%, rgba(140, 95, 45, .20), transparent 30%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.007 .011' numOctaves='5' seed='9'/><feColorMatrix values='0 0 0 0 .36  0 0 0 0 .23  0 0 0 0 .1  0 0 0 .55 -.1'/></filter><rect width='600' height='600' filter='url(%23m)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='2'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .42 0'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>"),
+    linear-gradient(135deg, #e4d1ab, #cdb48a);
+  background-size: auto, auto, auto, auto, 600px, 220px, auto;
+}
+.preloader__parchment::after { /* sunog/dilim sa gilid */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(58, 30, 10, .55) 100%);
+  box-shadow: inset 0 0 14vmin rgba(48, 24, 8, .55);
+}
+.preloader--parchment .preloader__parchment {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity 1.4s ease, transform 2.6s ease-out, filter 1.8s ease;
+}
+
+/* ---------- nilalaman ---------- */
+.preloader__content { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6vw; max-width: 100%; }
+
+/* ---------- 2) selyong pula (sentro ng eksena) ---------- */
+.preloader__seal { width: clamp(130px, 27vmin, 250px); aspect-ratio: 1; opacity: 0; filter: drop-shadow(0 .9vmin 1.4vmin rgba(40, 10, 5, .55)); }
+.preloader__seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.preloader--seal .preloader__seal { animation: preloader-stamp 1.1s cubic-bezier(.2, .8, .25, 1) forwards; }
+@keyframes preloader-stamp {
+  0%   { opacity: 0; transform: scale(1.32) translateY(-1.2vmin); filter: drop-shadow(0 2.4vmin 2.6vmin rgba(40, 10, 5, .25)); }
+  55%  { opacity: 1; transform: scale(.95); filter: drop-shadow(0 .5vmin .8vmin rgba(40, 10, 5, .6)); }
+  78%  { transform: scale(1.015); }
+  100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 .9vmin 1.4vmin rgba(40, 10, 5, .55)); }
+}
+
+/* ---------- 3) titulo ---------- */
+.preloader__title {
+  margin: 2.6vmin 0 0; font: 700 clamp(40px, 10vmin, 104px)/1 "UnifrakturCook", "IM Fell English", Georgia, serif;
+  color: var(--preloader-ink); letter-spacing: .1em; padding-left: .1em;
+  text-shadow: 0 1px 0 rgba(255, 240, 205, .55), 0 .4vmin 1vmin rgba(60, 35, 10, .28);
+  opacity: 0; transform: translateY(1.2vmin);
+}
+.preloader--title .preloader__title { opacity: 1; transform: none; letter-spacing: .035em; padding-left: .035em; transition: opacity 1s ease, transform 1s ease, letter-spacing 1.6s ease, padding-left 1.6s ease; }
+
+/* ---------- 4) subtitle: typewriter ---------- */
+.preloader__subtitle {
+  margin: 1.8vmin 0 0; max-width: 34em; min-height: 2.6em;
+  font: italic 400 clamp(15px, 2.7vmin, 26px)/1.4 "IM Fell English", Georgia, serif; letter-spacing: .03em; color: #4a3320;
+}
+.preloader__word { display: inline-block; white-space: nowrap; }
+.preloader__ch { position: relative; opacity: 0; }
+.preloader__ch.preloader--typed { opacity: 1; }
+.preloader__ch.preloader--last::after { /* cursor: hindi nakakagalaw ng layout */
+  content: ""; position: absolute; right: -.13em; top: .12em; bottom: .08em; width: .07em; background: currentColor; animation: preloader-caret .7s steps(1) infinite;
+}
+@keyframes preloader-caret { 50% { opacity: 0; } }
+
+/* ---------- 6) pahalang na linya ---------- */
+.preloader__rule { width: min(380px, 62vw); margin-top: 2.2vmin; display: grid; gap: 4px; }
+.preloader__rule i { display: block; height: 2px; background: linear-gradient(90deg, transparent, #3a2410 18%, #3a2410 82%, transparent); transform: scaleX(0); transform-origin: center; }
+.preloader__rule i + i { height: 1px; opacity: .7; }
+.preloader--rule .preloader__rule i { transform: scaleX(1); transition: transform 1s cubic-bezier(.6, 0, .2, 1); }
+.preloader--rule .preloader__rule i + i { transition-delay: .15s; }
+
+/* ---------- laktawan ---------- */
+.preloader__skip {
+  position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 2;
+  font: 400 clamp(11px, 1.7vmin, 14px)/1 "IM Fell English SC", "IM Fell English", Georgia, serif; letter-spacing: .16em; text-transform: uppercase;
+  color: #3a2410; background: rgba(241, 223, 189, .4); border: 1px solid rgba(58, 36, 16, .6); padding: .75em 1.2em; cursor: pointer;
+  opacity: 0; transition: opacity .8s ease .6s, background .25s, color .25s;
+}
+.preloader--parchment .preloader__skip { opacity: .85; }
+.preloader__skip:hover { background: #3a2410; color: #f1dfbd; opacity: 1; }
+.preloader__skip:focus-visible { outline: 2px solid #8f2d28; outline-offset: 3px; opacity: 1; }
+
+@media (max-width: 520px) { .preloader__subtitle { max-width: 20em; } }
+@media (prefers-reduced-motion: reduce) {
+  .preloader *, .preloader *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .preloader__ch.preloader--last::after { display: none; }
+}

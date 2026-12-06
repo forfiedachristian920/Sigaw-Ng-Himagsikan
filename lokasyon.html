@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Historical Gazette | Lokasyon</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="interactive.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&display=swap">
+  <style>
+
+/* ===== Lokasyon (nasa loob ng papel ng gazette) ===== */
+.gz-page { padding: 0 !important; }
+.gz-slide { overflow: hidden; }
+.gz-slide-in { height: 100%; padding: 0 !important; zoom: 1 !important; }
+
+.lk {
+  --ink:#4a3523; --ink-soft:#6b5238; --serif:'IM Fell English SC','Iowan Old Style','Palatino Linotype',Georgia,serif;
+  /* calc(1*var(--u)) = 1% ng lapad, pero hindi lalampas sa taas ng papel (para kasya palagi) */
+  --u: min(1cqw, 2.2cqh);
+  container-type: size; position: relative; width: 100%; height: 100%; overflow: hidden;
+  font-family: var(--serif); color: var(--ink); text-shadow: none;
+}
+.lk .probe { position: absolute; left: 0; top: 0; width: var(--u); height: 0; visibility: hidden; }
+.lk h1 {
+  position: absolute; top: calc(1.3*var(--u)); left: 0; right: 0; margin: 0; text-align: center; font-weight: 400;
+  font-size: calc(4.1*var(--u)); letter-spacing: .2em; padding-left: .2em; line-height: 1.1; color: var(--ink);
+  text-shadow: 0 calc(.1*var(--u)) 0 rgba(255,245,215,.55), 0 calc(.25*var(--u)) calc(.5*var(--u)) rgba(60,35,10,.25);
+}
+.lk .line { position: absolute; left: 50%; top: 18.5%; height: 73%; width: calc(.28*var(--u)); margin-left: calc(-.14*var(--u)); background: var(--ink-soft); }
+
+/* each stop: zero-size anchor on the center line */
+.lk .node { position: absolute; left: 50%; width: 0; height: 0; }
+.lk .dia { position: absolute; left: calc(-2.1*var(--u)); top: calc(-2.1*var(--u)); width: calc(4.2*var(--u)); height: calc(4.2*var(--u)); padding: 0; border: 0; background: none; cursor: pointer; z-index: 3; }
+.lk .dia::before {
+  content: ""; position: absolute; inset: calc(.55*var(--u)); background: var(--ink); border: calc(.18*var(--u)) solid #7a5c3e;
+  rotate: 45deg; translate: 0 0; scale: 1; box-shadow: 0 calc(.2*var(--u)) calc(.5*var(--u)) rgba(40,20,5,.4);
+  transition: translate .9s cubic-bezier(.65,0,.25,1), rotate .9s cubic-bezier(.65,0,.25,1),
+              scale .9s cubic-bezier(.65,0,.25,1), border-color .6s ease, box-shadow .6s ease;
+}
+.lk .node:hover .dia::before, .lk .dia:focus-visible::before {
+  translate: var(--dx) 0; rotate: calc(45deg + var(--rot));
+  scale: 1.08; border-color: var(--ink); box-shadow: 0 0 calc(1.4*var(--u)) rgba(233,190,110,.8);
+}
+.lk .dia::after { content: ""; position: absolute; inset: calc(.55*var(--u)); border: calc(.2*var(--u)) solid #8b6a43; opacity: 0; transform: rotate(45deg) scale(1); pointer-events: none; }
+.lk .node:hover .dia::after, .lk .dia:focus-visible::after { animation: lkring .9s ease-out 1; }
+@keyframes lkring { 0% { opacity: .8; transform: rotate(45deg) scale(1); } 100% { opacity: 0; transform: rotate(45deg) scale(2.3); } }
+.lk .dia:focus { outline: none; }
+
+.lk .label {
+  position: absolute; top: 0; transform: translateY(-50%); white-space: nowrap; color: var(--ink);
+  font-size: calc(2.05*var(--u)); letter-spacing: .3em; text-transform: uppercase; pointer-events: none;
+  transition: opacity .25s, transform .35s;
+}
+.lk .left .label { right: calc(4.4*var(--u)); }
+.lk .right .label { left: calc(4.4*var(--u)); }
+.lk .node:hover .label, .lk .dia:focus-visible ~ .label { opacity: 0; }
+.lk .left:hover .label, .lk .left .dia:focus-visible ~ .label { transform: translate(calc(1.5*var(--u)),-50%); }
+.lk .right:hover .label, .lk .right .dia:focus-visible ~ .label { transform: translate(calc(-1.5*var(--u)),-50%); }
+
+/* rectangle na may matulis na dulo, kasunod ng gumugulong na diamond */
+.lk .tab {
+  position: absolute; top: calc(-2.15*var(--u)); width: var(--w, calc(30*var(--u))); height: calc(4.3*var(--u)); z-index: 2;
+  display: flex; align-items: center; justify-content: center; background: var(--ink);
+  color: transparent; font-size: calc(2.15*var(--u)); letter-spacing: .3em; text-indent: .3em; white-space: nowrap;
+  transition: clip-path .9s cubic-bezier(.65,0,.25,1), color .2s ease;
+}
+.lk .left .tab { left: calc(-2.15*var(--u)); clip-path: polygon(0 50%,0 0,0 0,0 50%,0 100%,0 100%); }
+.lk .right .tab { right: calc(-2.15*var(--u)); clip-path: polygon(100% 50%,100% 0,100% 0,100% 50%,100% 100%,100% 100%); }
+.lk .left:hover .tab, .lk .left .dia:focus-visible ~ .tab { clip-path: polygon(0 50%,calc(2.15*var(--u)) 0,calc(100% - calc(2.15*var(--u))) 0,100% 50%,calc(100% - calc(2.15*var(--u))) 100%,calc(2.15*var(--u)) 100%); }
+.lk .right:hover .tab, .lk .right .dia:focus-visible ~ .tab { clip-path: polygon(100% 50%,calc(100% - calc(2.15*var(--u))) 0,calc(2.15*var(--u)) 0,0 50%,calc(2.15*var(--u)) 100%,calc(100% - calc(2.15*var(--u))) 100%); }
+.lk .node:hover .tab, .lk .dia:focus-visible ~ .tab {
+  color: #f6e9c8;                                   /* lalabas ang pangalan pagkatapos gumulong */
+  transition: clip-path .9s cubic-bezier(.65,0,.25,1), color .35s ease .6s;
+}
+
+/* speech bubble */
+.lk .bubble {
+  position: absolute; width: calc(43.5*var(--u)); background: #4f3823; color: #f6e9c8; border-radius: calc(1.5*var(--u));
+  padding: calc(2.3*var(--u)) calc(3.2*var(--u)) calc(2.4*var(--u)); font-size: calc(1.25*var(--u)); line-height: 1.6; text-align: justify; letter-spacing: .03em; word-spacing: .08em;
+  pointer-events: none; opacity: 0; z-index: 2; box-shadow: 0 calc(.6*var(--u)) calc(1.8*var(--u)) rgba(30,15,0,.4);
+  transition: opacity .3s .08s, transform .4s .08s cubic-bezier(.2,.9,.3,1);
+}
+.lk .bubble::after { content: ""; position: absolute; top: var(--tip, calc(2.2*var(--u))); border: calc(1.2*var(--u)) solid transparent; }
+.lk .left .bubble { right: calc(4.4*var(--u)); transform: translateX(calc(2*var(--u))); }
+.lk .left .bubble::after { left: 100%; border-left: calc(1.8*var(--u)) solid #4f3823; border-right: 0; }
+.lk .right .bubble { left: calc(5*var(--u)); transform: translateX(calc(-2*var(--u))); }
+.lk .right .bubble::after { right: 100%; border-right: calc(1.8*var(--u)) solid #4f3823; border-left: 0; }
+.lk .node:hover .bubble, .lk .dia:focus-visible ~ .bubble { opacity: 1; transform: none; }
+.lk .b-top .bubble { top: calc(-2.2*var(--u)); }
+.lk .b-mid .bubble { top: 0; translate: 0 -50%; --tip: calc(50% - calc(1.2*var(--u))); }
+.lk .b-bot .bubble { bottom: calc(-1.6*var(--u)); --tip: auto; }
+.lk .b-bot .bubble::after { top: auto; bottom: calc(1.4*var(--u)); }
+
+/* isang pahina lang ito, kaya walang page indicator (maliit na diamond sa ilalim) */
+.gz-dots, .gz-dot, .gz-pager, .gz-pagination, .gz-indicator, .gz-indicators, .gz-bullets, .gz-bullet,
+.gz-slide-dots, .gz-slide-dot, .gz-page-dots, .gz-page-dot, .gz-nav-dots, .gz-nav-dot,
+[class*="gz-dot"], [class*="gz-pager"], [class*="gz-indicator"], [class*="gz-bullet"], [class*="gz-pagin"] { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) { .lk *, .lk *::before, .lk *::after { animation: none !important; transition-duration: .01ms !important; } }
+
+  </style>
+  <script src="transitions.js"></script>
+  <link rel="preload" href="homemusic.mp3" as="audio" type="audio/mpeg">
+<link rel="preload" href="contentmusic.mp3" as="audio" type="audio/mpeg">
+</head>
+<body>
+<audio id="contentMusic" loop preload="auto">
+    <source src="contentmusic.mp3" type="audio/mpeg">
+</audio>
+<script src="music.js"></script>
+
+  <div class="reading-progress" aria-hidden="true"><span id="reading-progress-bar"></span></div>
+  <div class="dust-layer" aria-hidden="true"></div>
+  <header class="masthead" id="top">
+    <div class="topline"><span>ISANG PAMBANSANG PATALASTAS NG KASAYSAYAN</span><span>EDISYONG PANGKASAYSAYAN • BLG. 1589</span></div>
+    <div class="masthead-rule"></div>
+    <p class="overline">MGA TALA MULA SA NAKARAAN</p>
+    <h1>Cry Of Rebellion</h1>
+    <p class="tagline">Mga Kuwento, Kaugalian, at Pamana ng mga Sinaunang Tagalog</p>
+    <div class="edition-row"><span>ESPESYAL NA EDISYON</span><span>21 OKTUBRE 1589 • NAGCARLAN</span><span>HALAGA: ISANG PAGSUSURI</span></div>
+    <div class="masthead-rule thick"></div>
+    <nav class="gz-topnav" id="gzTopnav" aria-label="Mga pahina">
+      <a href="HOME.html">Panimulang Pahina</a>
+      <a href="kronolohiya.html">Kronolohiya</a>
+      <a href="salaysay.html">Mga Salaysay</a>
+      <a href="lokasyon.html" class="active">Lokasyon</a>
+      <a href="hatol.html">Hatol</a>
+      <a href="sanggunian.html">Mga Sanggunian</a>
+      <span class="gz-topnav-line" id="gzTopnavLine"></span>
+    </nav>
+  </header>
+<main class="newspaper" id="front">
+    <section class="lk" aria-label="Lokasyon">
+      <i class="probe" aria-hidden="true"></i>
+      <h1>Lokasyon</h1>
+      <div class="line"></div>
+      <div class="node left b-top" style="top:18.5%">
+        <button class="dia" aria-label="Balintawak"></button>
+        <span class="label">Balintawak</span><span class="tab">Balintawak</span>
+        <!-- ✎ DITO PALITAN ANG TEXT NG BALINTAWAK (lalabas kapag na-hover ang diamond) -->
+        <div class="bubble" role="tooltip">
+        Ang Balintawak ay isang mahalagang makasaysayang lugar sa kasalukuyang Lungsod Quezon. Kilala ito bilang pook kung saan naganap ang Sigaw ng Balintawak (tinatawag ding Sigaw ng Pugad Lawin) noong Agosto 23–26, 1896. Ito ang hudyat ng pagsisimula ng Rebolusyong Pilipino laban sa mga Kastila, nang punitin ni Andres Bonifacio at ng mga Katipunero ang kanilang mga sedula bilang tanda ng pagtutol. Pinagdedebatihan pa rin ng mga istoryador ang tiyak na petsa at lugar, sinasabi ng ilang ulat na Agosto 23, 24, o 26, at alinman sa Balintawak o kalapit na Pugad Lawin. Noong 1962, opisyal na idineklara ni Pangulong Diosdado Macapagal na itong Sigaw ng Pugad Lawin na ipinagdiriwang tuwing Agosto 23, bagaman malawak pa ring ginagamit ang pangalang "Sigaw ng Balintawak".
+        </div>
+      </div>
+      <div class="node right b-top" style="top:42.6%">
+        <button class="dia" aria-label="Pugad Lawin"></button>
+        <span class="label">Pugad Lawin</span><span class="tab">Pugad Lawin</span>
+        <!-- ✎ DITO PALITAN ANG TEXT NG PUGAD LAWIN (lalabas kapag na-hover ang diamond) -->
+        <div class="bubble" role="tooltip">
+          Ang Pugad Lawin ay isang lokalidad sa Quezon City, sa Eastern Maynila District, Metro Manila, Pilipinas. Ang “Pugad Lawin” ay nangangahulugang pugad ng lawin. Pinaniniwalaang tumutukoy ito sa pugad ng ibon sa bakuran ni Tandang Sora sa Banlat/Gulod. Hindi ito opisyal na pangalan bago ang Ikalawang Digmaang Pandaigdig, una lamang itong nabanggit sa mga kasaysayan noong 1928. Ngayon ay naririto ang Dambana ng Pugad Lawin, na itinatag noong 1998 sa tahanan noon ni Juan Ramos, anak ni Tandang Sora. May mga likha si Napoleon Abueva dito at pinamamahalaan ng Lungsod Quezon. Binuksan muli ito noong Agosto 2026. Itinalaga ng NHCP ang lugar bilang Pambansang Makasaysayang Palatandaan noong 1984.
+        </div>
+      </div>
+      <div class="node left b-mid" style="top:67.3%">
+        <button class="dia" aria-label="Bahay Toro"></button>
+        <span class="label">Bahay Toro</span><span class="tab">Bahay Toro</span>
+        <!-- ✎ DITO PALITAN ANG TEXT NG BAHAY TORO (lalabas kapag na-hover ang diamond) -->
+        <div class="bubble" role="tooltip">
+          Noong panahon ng Kastila ang lugar ay tinawag na "Kudal Toro",  isang pastulan ng mga baka at kalabaw. Sa paglipas ng panahon, pinaikli ito at naging Bahay Toro. Ang Bahay Toro ay nasa Lungsod Quezon at kilala bilang pook kung saan maraming istoryador ang naniniwalang naganap ang Sigaw ng Rebolusyon noong Agosto 23 o 24, 1896. Dito sa bakuran ni Juan Ramos, anak ni Tandang Sora, nagtipon sina Andres Bonifacio at ang mga Katipunero upang punitin ang kanilang mga sedula bilang simula ng Rebolusyong Pilipin. Ang pook na ito ay kilala rin bilang Pugad Lawin, at dito matatagpuan ang Dambana ng Sigaw ng Pugad Lawin na itinakda bilang Pambansang Makasaysayang Palatandaan.
+        </div>
+      </div>
+      <div class="node right b-bot" style="top:91.5%">
+        <button class="dia" aria-label="Kangkong"></button>
+        <span class="label">Kangkong</span><span class="tab">Kangkong</span>
+        <!-- ✎ DITO PALITAN ANG TEXT NG KANGKONG (lalabas kapag na-hover ang diamond) -->
+        <div class="bubble" role="tooltip">
+          Ang Kangkong ay isang makasaysayang barangay sa Lungsod Quezon (District 6). Dito unang nagtipon ang mga Katipunero bago ang kilos-rebolusyon noong Agosto 1896. Sa bahay ni Apolonio Samson (kilala bilang "Tinyente Pulonyo") sa Barrio Kangkong, unang nagpulong sina Andres Bonifacio at iba pang pinuno ng Katipunan upang magplano ng pag-aalsa laban sa mga Kastila. Tinanggap at pinakain ni Apolonio Samson ang mga Katipunero rito. Ang lugar ay kilala na ngayon bilang Barangay Apolonio Samson bilang pag-alala sa kanyang kabayanihan. Mayroon itong makasaysayang pananda na inilunsad tuwing Agosto bilang paggunita sa kaganapan. 
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="interactive.js"></script>
+  <script>
+    var lk = document.querySelector('.lk'), probe = lk.querySelector('.probe'), nodes = lk.querySelectorAll('.node');
+
+    // sukatin ang rectangle ayon sa pangalan, at kung gaano kalayo/ilang ikot ang gugulungan ng diamond
+    function size() {
+      var U = probe.getBoundingClientRect().width;          // 1u sa pixels
+      if (!U) return;
+      nodes.forEach(function (n) {
+        var lw = n.querySelector('.label').getBoundingClientRect().width;
+        var isLeft = n.classList.contains('left');
+        var w = lw / U + 9, dist = w - 4.3;
+        var turns = Math.max(1, Math.round(dist / 3.1));
+        n.style.setProperty('--w', 'calc(' + w + ' * var(--u))');
+        n.style.setProperty('--dx', 'calc(' + (isLeft ? dist : -dist) + ' * var(--u))');
+        n.style.setProperty('--rot', (isLeft ? 1 : -1) * turns * 90 + 'deg');
+      });
+    }
+    size();
+    window.addEventListener('resize', size);
+    window.addEventListener('load', size);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* salaysay.css — i-load PAGKATAPOS ng interactive.css */
+
+/* Buong papel ang bawat pahina (walang padding mula sa interactive.js) */
+.gz-page { padding: 0 !important; }
+.gz-slide { overflow: hidden; }
+.gz-slide-in { height: 100%; padding: 0 !important; zoom: 1 !important; }
+
+.sl-page { position: relative; height: 100%; display: grid; grid-template-columns: 1fr 1fr; color: #2a1b10; font-family: "IM Fell English SC", "IM Fell English", Georgia, serif; }
+.sl-page::before { content: ""; position: absolute; left: 50%; top: 5.2vh; bottom: 9vh; width: 3px; transform: translateX(-50%); background: #a88e6c; z-index: 1; }
+
+.sl-half { padding: 5vh 0 8vh; min-width: 0; }
+.sl-half.l { padding-left: 38px; padding-right: 0; text-align: left; }
+.sl-half.r { padding-right: 38px; padding-left: 0; text-align: right; }
+
+.sl-name { display: inline-block; margin: 0; font: 400 clamp(26px, 2.85vw, 40px)/1.1 "IM Fell English SC", "IM Fell English", serif; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-shadow: 1px 2px 2px rgba(50, 28, 8, .55); cursor: pointer; outline: none; transition: color .25s; }
+.sl-name:hover, .sl-name:focus-visible { color: #6b4a2a; }
+
+.sl-sub { margin: clamp(10px, 2.2vh, 24px) 0 0; font: 400 clamp(14px, 1.5vw, 21px)/1.2 "IM Fell English SC", serif; letter-spacing: .22em; display: inline-block; position: relative; padding-bottom: 8px; }
+.sl-sub::after { content: ""; position: absolute; bottom: 0; height: 8px; width: 100%; min-width: 220px; background: #8b6f55; }
+.sl-half.l .sl-sub::after { left: 0; } .sl-half.r .sl-sub::after { right: 0; }
+.sl-half.l .sl-sub { margin-left: -2px; }
+
+.sl-place { margin: clamp(8px, 1.8vh, 16px) 0 0; font-size: clamp(12px, 1.25vw, 17px); line-height: 1.55; letter-spacing: .1em; }
+.sl-half.l .sl-place { margin-left: -2px; }
+
+.sl-text { margin: clamp(26px, 5.4vh, 46px) 0 0; font-size: clamp(11px, 1.08vw, 15px); line-height: 1.38; letter-spacing: .12em; text-align: justify; text-justify: inter-word; }
+.sl-half.l .sl-text { margin-left: 5px; margin-right: 87px; }
+.sl-half.r .sl-text { margin-right: 0; margin-left: 97px; }
+
+/* Brown card: lalabas sa kabilang kalahati kapag hinover ang pangalan */
+.sl-card { position: absolute; top: 0; bottom: 0; width: 50%; z-index: 3; padding: 14px 18px; background: rgba(74, 51, 29, .93); color: #f1dfbd; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .3s, visibility 0s .3s; overflow: hidden; }
+.sl-card.for-l { right: 0; }   /* info ng nasa kaliwa -> sa kanang kalahati */
+.sl-card.for-r { left: 0; }    /* info ng nasa kanan -> sa kaliwang kalahati */
+.sl-half.l:has(.sl-name:hover, .sl-name:focus-visible) ~ .sl-card.for-l,
+.sl-half.r:has(.sl-name:hover, .sl-name:focus-visible) ~ .sl-card.for-r { opacity: 1; visibility: visible; transition: opacity .3s; }
+
+.sl-card-head { display: flex; align-items: center; gap: 16px; }
+.sl-photo { flex: none; width: clamp(88px, 10.8vw, 148px); aspect-ratio: 1; border-radius: 8px; border: 2px solid #1d130a; overflow: hidden; background: #3a2616; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.4); }
+.sl-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: sepia(.35); }
+.sl-ph { font-size: 36px; color: #b89a6a; }
+.sl-card h3 { margin: 0; font: 400 clamp(26px, 3.4vw, 47px)/1.2 "IM Fell English SC", "IM Fell English", serif; letter-spacing: .1em; color: #fff4dc; }
+
+.sl-card dl { display: grid; grid-template-columns: minmax(150px, 42%) 1fr; row-gap: 14px; margin: clamp(18px, 4vh, 36px) 0 0 4px; }
+.sl-card dt { font: 700 clamp(10px, 1.02vw, 14px)/1.6 "Libre Baskerville", Georgia, serif; letter-spacing: .15em; }
+.sl-card dd { margin: 0; font: 400 clamp(10px, 1.02vw, 14px)/1.6 "Libre Baskerville", Georgia, serif; letter-spacing: .1em; }
+
+/* Phone: isang column; ang card ay tatakip sa buong papel */
+@media (max-width: 760px) {
+  .sl-page { grid-template-columns: 1fr; grid-template-rows: auto auto; overflow-y: auto; }
+  .sl-page::before { display: none; }
+  .sl-half.l, .sl-half.r { padding: 3vh 20px 2vh; text-align: left; }
+  .sl-half.r .sl-sub::after { right: auto; left: 0; }
+  .sl-half .sl-text, .sl-half.l .sl-text, .sl-half.r .sl-text { margin-left: 0; margin-right: 0; }
+  .sl-card { width: 100%; }
+  .sl-card.for-l, .sl-card.for-r { left: 0; right: 0; }
+  .sl-card dl { grid-template-columns: 1fr; row-gap: 4px; }
+  .sl-card dd { margin-bottom: 8px; }
+}
